@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LEGO Builder AI</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="logo">
+      <span class="logo-lego">LEGO</span>
+      <span class="logo-dot"></span>
+      <span class="logo-ai">AI</span>
+      <span class="logo-sub">BUILDER</span>
+    </div>
+    <div class="tagline">Scan sets · See parts · Build anything</div>
+  </div>
+  <div id="provider-badge" class="provider-badge" style="display:none"></div>
+</header>
+
+<main>
+  <!-- ─── LEFT SIDEBAR ─── -->
+  <aside>
+    <div class="section-label">Add LEGO Set</div>
+
+    <div class="scanner-box" id="scannerBox">
+      <input type="file" id="photoInput" accept="image/*" capture="environment"/>
+      <div class="scan-icon">📷</div>
+      <div class="scan-text">
+        <strong>Take a photo</strong> of your LEGO set box<br/>
+        or drop an image here<br/>
+        <span class="muted">AI reads the set number automatically</span>
+      </div>
+    </div>
+
+    <div id="scanStatus" class="hidden"></div>
+
+    <div>
+      <div class="sub-label">Or enter set number manually</div>
+      <div class="manual-row">
+        <input class="input-field mono" id="setIdInput" placeholder="e.g. 42158" type="text"/>
+        <button class="btn btn-yellow" id="addBtn">Add</button>
+      </div>
+    </div>
+
+    <div class="api-note" id="rbKeySection">
+      🔑 <strong>Rebrickable API key</strong> for part lookups.<br/>
+      Free instant key at <a href="https://rebrickable.com/api/" target="_blank">rebrickable.com/api</a>
+      <input class="input-field mono" id="rbKeyInput" placeholder="Paste your API key" type="password" style="margin-top:8px; width:100%; font-size:0.78rem; padding:7px 10px;"/>
+    </div>
+
+    <div class="section-label" style="margin-top:4px">My Sets</div>
+    <div id="setsList">
+      <div class="empty-state">
+        <div class="empty-icon">🧱</div>
+        <div class="empty-text">No sets added yet.</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ─── MAIN PANEL ─── -->
+  <div class="main-panel">
+    <div class="tabs">
+      <div class="tab active" data-tab="parts">Parts Inventory</div>
+      <div class="tab" data-tab="build">Build Generator</div>
+    </div>
+
+    <div id="tab-parts" class="tab-content">
+      <div id="parts-panel">
+        <div class="empty-state">
+          <div class="empty-icon">🔍</div>
+          <div class="empty-text">Add LEGO sets to see your parts inventory here.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-build" class="tab-content hidden">
+      <div class="prompt-area">
+        <div class="prompt-heading">What do you want to build?</div>
+        <textarea class="prompt-input" id="buildPrompt" rows="3"
+          placeholder="e.g. A small house with a red roof and a door... a spaceship... a dog..."></textarea>
+        <div class="prompt-footer">
+          <div class="prompt-hint" id="parts-count-hint">Add sets first to load your parts</div>
+          <button class="btn btn-red" id="generateBtn" disabled>⚡ Generate Instructions</button>
+        </div>
+      </div>
+
+      <div id="instructions-output"></div>
+    </div>
+  </div>
+</main>
+
+<div id="toast"></div>
+
+<script src="/js/lego3d.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

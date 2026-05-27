@@ -1,0 +1,17 @@
+{
+  "name": "lego-builder-ai",
+  "version": "1.0.0",
+  "description": "LEGO set scanner and AI build instruction generator",
+  "type": "module",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "node-fetch": "^3.3.2",
+    "multer": "^1.4.5-lts.1",
+    "dotenv": "^16.4.5"
+  }
+}

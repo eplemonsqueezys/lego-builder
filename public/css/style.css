@@ -1,0 +1,1093 @@
+:root {
+  --bg:       #0e0e10;
+  --surface:  #18181c;
+  --surface2: #222228;
+  --border:   #2e2e38;
+  --red:      #e3000b;
+  --yellow:   #ffd700;
+  --blue:     #006db7;
+  --green:    #00a650;
+  --text:     #f0f0f0;
+  --muted:    #888898;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── UTILITIES ─── */
+.hidden   { display: none !important; }
+.muted    { color: var(--muted); }
+.mono     { font-family: 'DM Mono', monospace; }
+
+/* ─── HEADER ─── */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 32px;
+  border-bottom: 2px solid var(--border);
+  background: var(--surface);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  letter-spacing: 2px;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.logo-lego { color: var(--yellow); }
+.logo-ai   { color: var(--red); }
+.logo-dot  { width: 10px; height: 10px; border-radius: 50%; background: var(--red); margin: 0 4px; }
+.logo-sub  { font-size: 0.9rem; color: var(--muted); font-family: 'DM Mono', monospace; margin-left: 6px; }
+.tagline   { font-size: 0.78rem; color: var(--muted); font-weight: 300; letter-spacing: 1px; text-transform: uppercase; }
+
+.provider-badge {
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-family: 'DM Mono', monospace;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.provider-badge .dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+/* ─── LAYOUT ─── */
+main {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  min-height: calc(100vh - 65px);
+}
+aside {
+  border-right: 2px solid var(--border);
+  background: var(--surface);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  overflow-y: auto;
+  max-height: calc(100vh - 65px);
+}
+.main-panel {
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow-y: auto;
+  max-height: calc(100vh - 65px);
+}
+
+/* ─── SECTION LABELS ─── */
+.section-label {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  color: var(--yellow);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.sub-label {
+  font-size: 0.74rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+/* ─── SCANNER ─── */
+.scanner-box {
+  background: var(--surface2);
+  border: 2px dashed var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.scanner-box:hover { border-color: var(--yellow); background: #1e1e24; }
+.scanner-box.drag-over { border-color: var(--yellow); background: #22221a; }
+.scanner-box input[type=file] {
+  position: absolute; inset: 0; opacity: 0;
+  cursor: pointer; width: 100%; height: 100%;
+}
+.scan-icon { font-size: 2.4rem; margin-bottom: 8px; }
+.scan-text  { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+.scan-text strong { color: var(--text); }
+
+/* ─── INPUTS & BUTTONS ─── */
+.input-field {
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: var(--text);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+  font-family: 'DM Sans', sans-serif;
+}
+.input-field:focus { border-color: var(--yellow); }
+.manual-row { display: flex; gap: 8px; }
+.manual-row .input-field { flex: 1; }
+
+.btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: opacity 0.15s, transform 0.1s;
+  white-space: nowrap;
+}
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-yellow { background: var(--yellow); color: #111; }
+.btn-red    { background: var(--red);    color: #fff; }
+
+/* ─── API NOTE ─── */
+.api-note {
+  background: #1a1a10;
+  border: 1.5px solid #3a3a10;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 0.78rem;
+  color: #ccc98a;
+  line-height: 1.6;
+}
+.api-note a { color: var(--yellow); }
+
+/* ─── SET CARDS ─── */
+.set-card {
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 10px;
+  animation: fadeSlide 0.3s ease;
+}
+.set-img {
+  width: 64px; height: 52px;
+  object-fit: contain;
+  border-radius: 6px;
+  background: #111;
+  flex-shrink: 0;
+}
+.set-img-placeholder {
+  width: 64px; height: 52px;
+  background: var(--border);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+.set-info  { flex: 1; min-width: 0; }
+.set-name  { font-weight: 600; font-size: 0.88rem; line-height: 1.3; }
+.set-meta  { font-size: 0.75rem; color: var(--muted); margin-top: 2px; font-family: 'DM Mono', monospace; }
+.set-remove {
+  background: none; border: none; cursor: pointer;
+  color: var(--muted); font-size: 1rem; padding: 2px 4px;
+  border-radius: 4px; transition: color 0.15s;
+}
+.set-remove:hover { color: var(--red); }
+
+/* ─── SCAN STATUS ─── */
+.scan-status {
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.84rem;
+  animation: fadeSlide 0.3s ease;
+}
+.scan-status.error   { border-color: var(--red); }
+.scan-status.success { border-color: var(--green); }
+
+/* ─── SPINNER ─── */
+.spinner {
+  width: 18px; height: 18px;
+  border: 2px solid var(--border);
+  border-top-color: var(--yellow);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ─── TABS ─── */
+.tabs { display: flex; gap: 4px; border-bottom: 2px solid var(--border); margin-bottom: 20px; }
+.tab {
+  padding: 8px 18px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  cursor: pointer;
+  color: var(--muted);
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  transition: color 0.15s;
+  user-select: none;
+}
+.tab.active    { color: var(--yellow); border-bottom-color: var(--yellow); }
+.tab:hover:not(.active) { color: var(--text); }
+
+/* ─── PARTS ─── */
+.parts-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.parts-search {
+  flex: 1; min-width: 140px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 12px;
+  color: var(--text);
+  font-size: 0.83rem;
+  outline: none;
+  font-family: 'DM Sans', sans-serif;
+  transition: border-color 0.2s;
+}
+.parts-search:focus { border-color: var(--yellow); }
+
+.badge {
+  background: var(--yellow);
+  color: #111;
+  font-weight: 700;
+  font-size: 0.72rem;
+  border-radius: 20px;
+  padding: 2px 9px;
+  font-family: 'DM Mono', monospace;
+  white-space: nowrap;
+}
+
+.parts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  gap: 10px;
+}
+.part-tile {
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+  text-align: center;
+  transition: border-color 0.15s;
+  cursor: default;
+}
+.part-tile:hover { border-color: var(--yellow); }
+.part-img {
+  width: 100%; height: 52px;
+  object-fit: contain;
+}
+.part-img-ph {
+  width: 100%; height: 52px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; border-radius: 4px;
+}
+.part-qty  { font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; color: var(--yellow); line-height:1; margin-top:4px; }
+.part-name { font-size: 0.64rem; color: var(--text); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.part-col  { font-size: 0.62rem; color: var(--muted); }
+
+/* ─── BUILD PROMPT ─── */
+.prompt-area {
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.prompt-heading {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+  color: var(--yellow);
+}
+.prompt-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  resize: none;
+  outline: none;
+  line-height: 1.6;
+}
+.prompt-input::placeholder { color: var(--muted); }
+.prompt-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.prompt-hint { font-size: 0.75rem; color: var(--muted); }
+
+/* ─── INSTRUCTIONS ─── */
+.instructions-box {
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  margin-top: 16px;
+  animation: fadeSlide 0.4s ease;
+}
+.instructions-box h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 1.5px;
+  color: var(--yellow);
+  margin-bottom: 16px;
+}
+.step-block {
+  background: var(--surface);
+  border-left: 3px solid var(--yellow);
+  border-radius: 0 8px 8px 0;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+}
+.step-num  { font-family: 'Bebas Neue', sans-serif; font-size: 1rem; color: var(--yellow); margin-bottom: 3px; }
+.step-text { font-size: 0.88rem; line-height: 1.65; }
+.instructions-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.4rem;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.instructions-overview {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+.streaming-cursor {
+  display: inline-block;
+  width: 2px; height: 1em;
+  background: var(--yellow);
+  vertical-align: text-bottom;
+  animation: blink 0.8s step-end infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ─── EMPTY STATE ─── */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+  gap: 10px;
+  color: var(--muted);
+  text-align: center;
+}
+.empty-icon { font-size: 2.8rem; opacity: 0.4; }
+.empty-text { font-size: 0.84rem; max-width: 260px; line-height: 1.5; }
+
+/* ─── GENERATING ROW ─── */
+.generating-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  padding: 12px 0;
+}
+
+/* ─── TOAST ─── */
+#toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  color: var(--text);
+  padding: 12px 22px;
+  border-radius: 30px;
+  font-size: 0.88rem;
+  z-index: 999;
+  transition: transform 0.3s ease;
+  pointer-events: none;
+}
+#toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 760px) {
+  main { grid-template-columns: 1fr; }
+  aside { max-height: none; border-right: none; border-bottom: 2px solid var(--border); }
+  .main-panel { max-height: none; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   LEGO MANUAL STYLES
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.lego-manual {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 20px;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* ─── COVER PAGE ─── */
+.lego-cover {
+  background: #ffcf00;
+  border: 4px solid #1a1a1a;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 6px 6px 0 #1a1a1a;
+  margin-bottom: 16px;
+  animation: fadeSlide 0.4s ease;
+}
+.lego-cover-studs {
+  background: #e6b800;
+  display: flex;
+  gap: 8px;
+  padding: 8px 16px;
+  border-bottom: 3px solid #1a1a1a;
+}
+.lego-cover-studs:last-child { border-bottom: none; border-top: 3px solid #1a1a1a; }
+.lego-stud-deco {
+  width: 22px; height: 14px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: #f5d800;
+  border: 2px solid #c9a000;
+  flex-shrink: 0;
+}
+.lego-cover-body {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.lego-cover-logo {
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+}
+.lego-logo-text {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.4rem;
+  color: #e3000b;
+  letter-spacing: 4px;
+  line-height: 1;
+  -webkit-text-stroke: 2px #1a1a1a;
+  text-shadow: 3px 3px 0 #1a1a1a;
+}
+.lego-logo-sub { font-size: 0.9rem; color: #1a1a1a; margin-top: 4px; font-weight: 700; }
+.lego-cover-art { width: 100%; max-width: 320px; }
+.lego-cover-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  letter-spacing: 2px;
+  color: #1a1a1a;
+  text-align: center;
+  line-height: 1.1;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.15);
+}
+.lego-cover-tagline {
+  font-size: 0.88rem;
+  color: #333;
+  text-align: center;
+  font-style: italic;
+  max-width: 300px;
+}
+.lego-cover-meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.lego-meta-pill {
+  background: white;
+  border: 2px solid #1a1a1a;
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  box-shadow: 2px 2px 0 #1a1a1a;
+}
+
+/* ─── MANUAL PAGES ─── */
+.lego-page {
+  background: white;
+  border: 4px solid #1a1a1a;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 6px 6px 0 #1a1a1a;
+  position: relative;
+  animation: fadeSlide 0.4s ease both;
+}
+.lego-page:nth-child(2) { animation-delay: 0.05s; }
+.lego-page:nth-child(3) { animation-delay: 0.10s; }
+.lego-page:nth-child(4) { animation-delay: 0.15s; }
+.lego-page:nth-child(5) { animation-delay: 0.20s; }
+.lego-page:nth-child(n+6) { animation-delay: 0.25s; }
+
+.lego-page-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 3px solid #1a1a1a;
+}
+.lego-step-badge {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  border: 3px solid #1a1a1a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.2rem;
+  color: white;
+  flex-shrink: 0;
+  box-shadow: 2px 2px 0 #1a1a1a;
+}
+.lego-page-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.3rem;
+  letter-spacing: 1.5px;
+  color: #1a1a1a;
+}
+.lego-page-corner {
+  position: absolute;
+  bottom: 8px;
+  right: 12px;
+  font-size: 0.7rem;
+  color: #ccc;
+  transform: rotate(45deg);
+}
+
+/* ─── PROGRESS BAR ─── */
+.lego-step-progress {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.lego-progress-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: #e0e0e0;
+  border: 2px solid #bbb;
+  transition: background 0.2s;
+}
+.lego-progress-dot.filled { border-color: transparent; }
+
+/* ─── STEP BODY ─── */
+.lego-step-body {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+.lego-step-visual {
+  border: 3px solid #1a1a1a;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #f5f5f0;
+  box-shadow: 3px 3px 0 #1a1a1a;
+}
+.lego-step-right {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.lego-step-instruction {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #1a1a1a;
+  font-weight: 500;
+  border-left: 4px solid #ffd700;
+  padding-left: 12px;
+}
+.lego-step-tip {
+  background: #fffbe6;
+  border: 2px solid #ffd700;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.82rem;
+  color: #555;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.lego-tip-icon { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+
+/* ─── STEP PARTS CALLOUTS ─── */
+.lego-step-parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.lego-part-callout {
+  background: #f8f8f8;
+  border: 2.5px solid #1a1a1a;
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 2px 2px 0 #1a1a1a;
+}
+.lego-part-swatch {
+  width: 20px; height: 20px;
+  border-radius: 4px;
+  border: 2px solid rgba(0,0,0,0.25);
+  flex-shrink: 0;
+}
+.lego-part-info { display: flex; flex-direction: column; }
+.lego-part-qty  { font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; line-height: 1; color: #1a1a1a; }
+.lego-part-name { font-size: 0.72rem; color: #333; font-weight: 600; line-height: 1.2; }
+.lego-part-color{ font-size: 0.65rem; color: #777; }
+
+/* ─── PARTS PAGE ─── */
+.lego-parts-page { background: #f0f8ff; }
+.lego-parts-callout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.lego-parts-item {
+  background: white;
+  border: 2.5px solid #1a1a1a;
+  border-radius: 8px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 2px 2px 0 #1a1a1a;
+  min-width: 140px;
+}
+.lego-parts-swatch {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  border: 2px solid rgba(0,0,0,0.3);
+  flex-shrink: 0;
+}
+.lego-parts-qty  { font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; color: #e3000b; flex-shrink: 0; }
+.lego-parts-desc { font-size: 0.75rem; color: #333; line-height: 1.4; }
+.lego-parts-desc small { color: #888; }
+
+/* ─── FINISH PAGE ─── */
+.lego-finish-page {
+  background: linear-gradient(135deg, #ffd700 0%, #ffee55 100%);
+  text-align: center;
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.lego-finish-icon  { font-size: 3.5rem; }
+.lego-finish-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.4rem;
+  letter-spacing: 3px;
+  color: #1a1a1a;
+  -webkit-text-stroke: 1px #1a1a1a;
+}
+.lego-finish-sub   { font-size: 1rem; color: #333; }
+.lego-finish-stars { font-size: 1.6rem; letter-spacing: 4px; color: #e3000b; }
+.lego-finish-studs { display: flex; gap: 8px; justify-content: center; margin-top: 8px; }
+
+/* ─── GENERATING ANIMATION ─── */
+.lego-generating {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 40px;
+  margin-top: 20px;
+}
+.lego-spinner {
+  display: flex;
+  gap: 8px;
+}
+.lego-stud {
+  width: 20px; height: 14px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  border: 2px solid rgba(0,0,0,0.2);
+  animation: studBounce 0.8s ease-in-out infinite;
+}
+.lego-stud:nth-child(1) { background: #e3000b; }
+.lego-stud:nth-child(2) { background: #ffd700; }
+.lego-stud:nth-child(3) { background: #006db7; }
+.lego-stud:nth-child(4) { background: #00a650; }
+.lego-stud:nth-child(5) { background: #e3000b; }
+.lego-stud:nth-child(6) { background: #ffd700; }
+.lego-stud:nth-child(7) { background: #006db7; }
+.lego-stud:nth-child(8) { background: #00a650; }
+
+@keyframes studBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+.lego-generating-text {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.3rem;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 640px) {
+  .lego-step-body { grid-template-columns: 1fr; }
+  .lego-step-visual { max-width: 200px; }
+}
+
+/* ─── 3D VIEWPORTS ─── */
+
+/* Cover page 3D canvas */
+.lego-cover-3d {
+  width: 100%;
+  max-width: 340px;
+  height: 200px;
+  border: 3px solid #1a1a1a;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 4px 4px 0 #1a1a1a;
+  cursor: grab;
+}
+.lego-cover-3d:active { cursor: grabbing; }
+.lego-cover-3d canvas { display: block; border-radius: 7px; }
+
+/* Step page: wider layout now that 3D takes more space */
+.lego-step-body {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.lego-step-viewport {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.lego-3d-canvas {
+  width: 100%;
+  height: 220px;
+  border: 3px solid #1a1a1a;
+  border-radius: 10px 10px 0 0;
+  overflow: hidden;
+  box-shadow: 3px 3px 0 #1a1a1a;
+  background: #f0ede8;
+  cursor: grab;
+}
+.lego-3d-canvas:active { cursor: grabbing; }
+.lego-3d-canvas canvas { display: block; }
+
+.lego-3d-hint {
+  background: #1a1a1a;
+  color: #aaa;
+  font-size: 0.68rem;
+  text-align: center;
+  padding: 5px 8px;
+  border-radius: 0 0 8px 8px;
+  letter-spacing: 0.5px;
+  font-family: 'DM Mono', monospace;
+}
+
+.lego-new-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: #e3000b;
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 12px;
+  border: 2px solid #1a1a1a;
+  box-shadow: 1px 1px 0 #1a1a1a;
+  pointer-events: none;
+}
+
+.lego-step-parts-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #888;
+  margin-bottom: 2px;
+}
+
+/* Responsive: stack on narrow screens */
+@media (max-width: 700px) {
+  .lego-step-body {
+    grid-template-columns: 1fr;
+  }
+  .lego-3d-canvas {
+    height: 180px;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   GENERATION PROGRESS BAR
+   ═══════════════════════════════════════════════════════════ */
+
+.gen-progress-wrap {
+  margin-top: 20px;
+  background: white;
+  border: 4px solid #1a1a1a;
+  border-radius: 14px;
+  padding: 24px 28px 20px;
+  box-shadow: 6px 6px 0 #1a1a1a;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: fadeSlide 0.35s ease;
+}
+
+/* Stud row at the top */
+.gen-stud-row {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+.gen-stud-cell {
+  width: 24px; height: 16px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: #e0e0e0;
+  border: 2px solid #ccc;
+  transition: background 0.25s, border-color 0.25s, transform 0.25s;
+  transform: scale(0.7);
+}
+.gen-stud-cell.active {
+  background: var(--yellow);
+  border-color: #c9a000;
+  transform: scale(1);
+}
+
+/* Track */
+.gen-track-outer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.gen-track-inner {
+  flex: 1;
+  height: 28px;
+  background: #f0f0f0;
+  border: 3px solid #1a1a1a;
+  border-radius: 14px;
+  overflow: hidden;
+  position: relative;
+}
+.gen-bar {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  background: var(--yellow);
+  border-radius: 11px;
+  transition: width 0.15s linear;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  min-width: 0;
+}
+.gen-bar-studs {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding-left: 6px;
+  pointer-events: none;
+  z-index: 1;
+}
+.gen-bar-stud {
+  width: 14px; height: 10px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: #e6b800;
+  border: 1.5px solid #c9a000;
+  flex-shrink: 0;
+  animation: studPop 0.2s ease both;
+}
+@keyframes studPop {
+  from { transform: scale(0); }
+  to   { transform: scale(1); }
+}
+.gen-pct {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  color: #1a1a1a;
+  min-width: 52px;
+  text-align: right;
+  letter-spacing: 1px;
+}
+
+/* Phase indicators */
+.gen-phase-row {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+}
+.gen-phase {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  padding: 8px 6px;
+  border: 2.5px solid #e0e0e0;
+  border-radius: 10px;
+  background: #fafafa;
+  transition: border-color 0.3s, background 0.3s, transform 0.2s;
+  opacity: 0.45;
+}
+.gen-phase-icon  { font-size: 1.4rem; line-height: 1; }
+.gen-phase-label { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #555; text-align: center; }
+
+.gen-phase.active {
+  border-color: var(--yellow);
+  background: #fffbe6;
+  opacity: 1;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 0 #c9a000;
+}
+.gen-phase.done {
+  border-color: var(--green);
+  background: #f0fff5;
+  opacity: 0.9;
+}
+.gen-phase.done .gen-phase-icon::after {
+  content: " \2713";
+  font-size: 0.75rem;
+  color: var(--green);
+  font-style: normal;
+}
+
+/* Status text */
+.gen-status {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #666;
+  font-style: italic;
+  min-height: 1.2em;
+  transition: opacity 0.3s;
+}
+
+@media (max-width: 500px) {
+  .gen-phase-label { display: none; }
+  .gen-phase { padding: 6px; }
+}
+
+/* ─── INFEASIBILITY CARD ─── */
+.lego-infeasible {
+  background: white;
+  border: 4px solid #e3000b;
+  border-radius: 14px;
+  padding: 32px 28px;
+  margin-top: 20px;
+  box-shadow: 6px 6px 0 #1a1a1a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  animation: fadeSlide 0.4s ease;
+}
+.lego-infeasible-icon  { font-size: 3rem; }
+.lego-infeasible-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem;
+  letter-spacing: 1.5px;
+  color: #e3000b;
+}
+.lego-infeasible-reason {
+  font-size: 0.95rem;
+  color: #333;
+  line-height: 1.6;
+  max-width: 440px;
+  background: #fff5f5;
+  border: 1.5px solid #fcc;
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+.lego-infeasible-suggestions-label {
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #555;
+}
+.lego-infeasible-suggestions {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0;
+  max-width: 400px;
+  width: 100%;
+}
+.lego-infeasible-suggestions li {
+  background: #f5f8ff;
+  border: 1.5px solid #c8d8f0;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 0.88rem;
+  color: #006db7;
+  text-align: left;
+}
+.lego-infeasible-suggestions li::before { content: "→ "; font-weight: 700; }
+.lego-infeasible-tip {
+  font-size: 0.8rem;
+  color: #888;
+  border-top: 1px solid #eee;
+  padding-top: 12px;
+  max-width: 380px;
+}
